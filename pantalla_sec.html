@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MichiGuau — Perros</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ig-purple': '#833AB4',
+        'ig-magenta': '#E1306C',
+        'ig-orange': '#F77737',
+        'ig-amber': '#FCAF45',
+        'light-primary': '#B7004F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DA2A67',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#833AB4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4DAFF',
+        'light-on-secondary-container': '#4E0079',
+        'light-tertiary': '#9F3D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#26171A',
+        'light-surface': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FFE9EB',
+        'light-surface-container-high': '#FEE1E5',
+        'light-on-surface': '#26171A',
+        'light-on-surface-variant': '#5A4045',
+        'light-outline': '#8E6F74',
+        'light-outline-variant': '#E2BEC3',
+        'dark-primary': '#FFB1C0',
+        'dark-on-primary': '#660029',
+        'dark-primary-container': '#FF4C83',
+        'dark-on-primary-container': '#210008',
+        'dark-secondary': '#E3B5FF',
+        'dark-on-secondary': '#4E0079',
+        'dark-secondary-container': '#6A1C9B',
+        'dark-on-secondary-container': '#F4DAFF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#C75413',
+        'dark-on-tertiary-container': '#080707',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#1D0F12',
+        'dark-on-background': '#F8DCDF',
+        'dark-surface': '#1D0F12',
+        'dark-surface-container-lowest': '#180A0D',
+        'dark-surface-container-low': '#26171A',
+        'dark-surface-container': '#2B1B1E',
+        'dark-surface-container-high': '#362629',
+        'dark-on-surface': '#F8DCDF',
+        'dark-on-surface-variant': '#E2BEC3',
+        'dark-outline': '#A9898E',
+        'dark-outline-variant': '#5A4045',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Kavoon"', 'sans-serif'],
+        'headline': ['"Kavoon"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'heart-pop': '180ms',
+        'swipe-transition': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'heart-pop': '0ms',
+        'swipe-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'heart-pop': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'swipe-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kavoon&amp;family=Spline+Sans+Mono:wght@500&amp;family=Truculenta:opsz,wght@12..72,400;12..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes popHeart {
+      0% { transform: scale(0.4); opacity: 0; }
+      45% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+    .heart-burst {
+      animation: popHeart 550ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-[884px] w-full max-w-[430px] mx-auto bg-light-surface-container-lowest border-x border-light-outline-variant flex flex-col transition-transform duration-swipe-transition ease-swipe-transition" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Simplified CatDog Logo SVG -->
+        <svg width="44" height="24" viewBox="0 0 64 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo simplificado de CatDog" class="shrink-0">
+          <defs>
+            <linearGradient id="catdog-ig-grad-dogs" x1="0" y1="34" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FCAF45"></stop>
+              <stop offset="35%" stop-color="#F77737"></stop>
+              <stop offset="70%" stop-color="#E1306C"></stop>
+              <stop offset="100%" stop-color="#833AB4"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M10 14 L12 4 L19 10 C23 11 27 16 32 16 C37 16 41 11 45 10 C49 9 53 11 54 15 C55 18 53 21 49 21 C46 21 45 25 43 25 C41 25 41 21 38 20 C34 19 30 19 26 20 C23 21 23 25 21 25 C19 25 18 21 15 21 C11 21 8 18 10 14 Z" fill="url(#catdog-ig-grad-dogs)"></path>
+          <path d="M6 15 L10 15.5 M6 18 L10 17.5" stroke="#26171A" stroke-width="1.6" stroke-linecap="round"></path>
+          <circle cx="15" cy="14" r="1.4" fill="#FFFFFF"></circle>
+          <ellipse cx="11.5" cy="16.5" rx="1.6" ry="1.1" fill="#26171A"></ellipse>
+          <path d="M45 11 C43 14 43 18 45 20" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path>
+          <circle cx="49" cy="14" r="1.4" fill="#FFFFFF"></circle>
+          <circle cx="53.5" cy="16" r="2.2" fill="#26171A"></circle>
+        </svg>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tracking-tight">MichiGuau</h1>
+      </div>
+
+      <!-- Gatos / Perros Switcher -->
+      <nav aria-label="Cambiar entre Gatos y Perros" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <a href="../gatos-feed/GatosFeed.html" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-md rounded-full text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg text-center transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Gatos</span>
+          </a>
+          <a href="PerrosFeed.html" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-md rounded-full bg-light-primary text-light-on-primary font-body text-label-lg text-center">
+            <span data-design-text-token="label-lg">Perros</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Stories Strip -->
+    <section aria-label="Historias de lomitos" class="border-b border-light-outline-variant px-gutter-lg py-gutter-md overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-gutter-md w-max">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <a href="../gatos-feed/GatosFeed.html" aria-label="Volver al feed de Gatos" class="relative p-gutter-xs rounded-full bg-light-outline-variant active:scale-95 transition-transform duration-state-change">
+            <div class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgFf4ndRxTEo4z41PeYySjreSlncCPEzK55lsueibF0LYqWCMoCZu68HFacm4h41BgBin-owTwfhJgGMW_S_eoLQGd1Ktvb8zGKh_SAvGUUEKcm0t35IJBryBjzrk_6cVhA6KQCPYue0DOuZtplZDrC5vxKe2Nyz_XSj3wj85gRLjfves7cm--Ffdo4aYb1dny-sEFx8rEBvz_umv4rjtwlV1Gn28hPt_VBfktv7E05TiZ" alt="Volver a gatos" class="w-14 h-14 rounded-full object-cover">
+            </div>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">← gatos</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Ver historia de firulais_gold" class="relative p-gutter-xs rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple active:scale-95 transition-transform duration-state-change">
+            <div class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl7XZ9_c-qrv5Wp0oIqNGGHc4WbJ2QB_U90_dqTsVeBoiMsWfgOLGdVVmNldSfwmtB7aHgFwG74tBPIC3F_J9tWBpdrJ1yTxBoTzwlbx_dmf8AAY1db1O9YX5Bw0pRUnGD9Lkh_1w_dz8MpJGKGEakW3576viSufzSiTBMa4XphF0NgaI9BdxVU4NRJQF1jO1aS4BvX3oKRVMCJc916jSQmbviwo037szsUdDnB4QSunEzWQ" alt="firulais_gold" class="w-14 h-14 rounded-full object-cover">
+            </div>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">firulais</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Ver historia de frenchie_lluvia" class="relative p-gutter-xs rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple active:scale-95 transition-transform duration-state-change">
+            <div class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCByw7tnoJ__lvscP6RxoU5PsUmDxh530DqXVHWpoyt2TzYEFGDawMG7oA3lQ2CjLvv4syyfhKZBZziNVJcTjXfjtgTId2BCWZ2GQu25WRuPicQmFvtm6IzixwXSbnhEv2ileNPC_6q94Vn3gaSkndDuwcsXkrefED9IK-yYF4HD8Bhq3ozWbBJk9tnbtb3ylQb6RRlr5CA5Bw0dKK9hJ9lJhwsu1nrA6TW406aWxpGlxx-zA" alt="frenchie_lluvia" class="w-14 h-14 rounded-full object-cover">
+            </div>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">frenchie</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Ver historia de corgi_volador" class="relative p-gutter-xs rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple active:scale-95 transition-transform duration-state-change">
+            <div class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAq-Rn4jahxGnqTPSjw4Z_q18u1Pf0L7brD9O5ioiUG-GXOmyxYEafPviyo73Ss0dATdNR1lhr1NQGRWYtAmcgDByK5WNXpvbBjVeeK0xy6mv2sz6iPMfPwGjkEWtBdh_D2lAX2azrJ-cxQs52CdThUNCZ07QdbMFxd31gViChyMSuIuoWBJrYICLspKuVwM2pzUqnr2ylwBM1lePOKA0Qw-STKGL0-_atCKTZYoVbAh1P6w" alt="corgi_volador" class="w-14 h-14 rounded-full object-cover">
+            </div>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">corgi</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Ver historia de salchicha_zen" class="relative p-gutter-xs rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple active:scale-95 transition-transform duration-state-change">
+            <div class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM5TZq4lh7zEhr76YgczlAw_DxP_mACclDKprtRtZhpfE_UPHnbiNePJ0OsXqXt__IV9ORMYWSrtltLDd-4Jp4pqH4JeIyWjI9FXqRus2kKb_tj_Xx4D03aLzZIspu4OpmD081MT3RbxCTqGGOxKjaDcHe9eLwHGYi2M4gk9tg61rib4S7s0bvRuXcGiF0tF8bk4xFB_uFTzlqu5ZVkB2hD7O49Jqn5EQ8XmJnQKJzC-_0gg" alt="salchicha_zen" class="w-14 h-14 rounded-full object-cover">
+            </div>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">salchicha</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swipe Left Hint Banner -->
+    <a href="../gatos-feed/GatosFeed.html" class="flex items-center justify-between px-gutter-lg py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Desliza a la izquierda para volver a Gatos</span>
+      </div>
+      <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">swipe_left</span>
+    </a>
+
+    <!-- Doomscrolling Feed: Perros -->
+    <main id="dogs-feed" class="flex-1 flex flex-col">
+
+      <!-- Post 1 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Avatar de firulais_gold" class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple shrink-0">
+              <div class="p-0 rounded-full bg-light-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl7XZ9_c-qrv5Wp0oIqNGGHc4WbJ2QB_U90_dqTsVeBoiMsWfgOLGdVVmNldSfwmtB7aHgFwG74tBPIC3F_J9tWBpdrJ1yTxBoTzwlbx_dmf8AAY1db1O9YX5Bw0pRUnGD9Lkh_1w_dz8MpJGKGEakW3576viSufzSiTBMa4XphF0NgaI9BdxVU4NRJQF1jO1aS4BvX3oKRVMCJc916jSQmbviwo037szsUdDnB4QSunEzWQ" alt="firulais_gold" class="w-8 h-8 rounded-full object-cover">
+              </div>
+            </div>
+            <div>
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">@firulais_gold</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Guadalajara · Hace 5 min</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Más opciones" class="text-light-on-surface-variant p-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <div class="relative w-full aspect-square bg-light-surface-container overflow-hidden select-none post-media" data-post-id="1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBl7XZ9_c-qrv5Wp0oIqNGGHc4WbJ2QB_U90_dqTsVeBoiMsWfgOLGdVVmNldSfwmtB7aHgFwG74tBPIC3F_J9tWBpdrJ1yTxBoTzwlbx_dmf8AAY1db1O9YX5Bw0pRUnGD9Lkh_1w_dz8MpJGKGEakW3576viSufzSiTBMa4XphF0NgaI9BdxVU4NRJQF1jO1aS4BvX3oKRVMCJc916jSQmbviwo037szsUdDnB4QSunEzWQ" alt="Golden Retriever feliz sacando la lengua cerca de la ventana del auto" class="w-full h-full object-cover">
+          <span class="heart-overlay hidden material-symbols-outlined text-[72px] text-light-on-primary absolute inset-0 m-auto w-fit h-fit pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </div>
+
+        <div class="px-gutter-lg pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Dar me gusta" class="like-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container transition-transform duration-heart-pop active:scale-125">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+              </button>
+              <button type="button" aria-label="Comentar" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble</span>
+              </button>
+              <button type="button" aria-label="Compartir" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+              </button>
+            </div>
+            <button type="button" aria-label="Guardar publicación" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="like-count font-label text-label-sm text-light-on-surface tabular-nums" data-count="19640">19,640 me gusta</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            <span class="font-bold">@firulais_gold</span> Cuando escuchas que el paseo sí incluye parada en el parque.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ver los 214 comentarios</p>
+        </div>
+      </article>
+
+      <!-- Navigation Bar below First Photo -->
+      <nav aria-label="Navegación principal" class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 items-center gap-gutter-xs">
+        <a href="../gatos-feed/GatosFeed.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pets</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gatos</span>
+        </a>
+        <a href="PerrosFeed.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swipe_right</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Perros</span>
+        </a>
+        <a href="../subir-foto/SubirFoto.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center w-8 h-6 rounded-md bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Subir</span>
+        </a>
+        <a href="../iniciar-sesion/IniciarSesion.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Entrar</span>
+        </a>
+      </nav>
+
+      <!-- Doomscrolling Down Prompt -->
+      <div class="flex items-center justify-center gap-gutter-xs py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Desliza hacia abajo para ver más lomitos</span>
+      </div>
+
+      <!-- Post 2 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Avatar de frenchie_lluvia" class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple shrink-0">
+              <div class="p-0 rounded-full bg-light-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCByw7tnoJ__lvscP6RxoU5PsUmDxh530DqXVHWpoyt2TzYEFGDawMG7oA3lQ2CjLvv4syyfhKZBZziNVJcTjXfjtgTId2BCWZ2GQu25WRuPicQmFvtm6IzixwXSbnhEv2ileNPC_6q94Vn3gaSkndDuwcsXkrefED9IK-yYF4HD8Bhq3ozWbBJk9tnbtb3ylQb6RRlr5CA5Bw0dKK9hJ9lJhwsu1nrA6TW406aWxpGlxx-zA" alt="frenchie_lluvia" class="w-8 h-8 rounded-full object-cover">
+              </div>
+            </div>
+            <div>
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">@frenchie_lluvia</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Barcelona · Hace 19 min</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Más opciones" class="text-light-on-surface-variant p-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <div class="relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden select-none post-media" data-post-id="2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCByw7tnoJ__lvscP6RxoU5PsUmDxh530DqXVHWpoyt2TzYEFGDawMG7oA3lQ2CjLvv4syyfhKZBZziNVJcTjXfjtgTId2BCWZ2GQu25WRuPicQmFvtm6IzixwXSbnhEv2ileNPC_6q94Vn3gaSkndDuwcsXkrefED9IK-yYF4HD8Bhq3ozWbBJk9tnbtb3ylQb6RRlr5CA5Bw0dKK9hJ9lJhwsu1nrA6TW406aWxpGlxx-zA" alt="Bulldog francés con impermeable amarillo sentado en la banqueta" class="w-full h-full object-cover">
+          <span class="heart-overlay hidden material-symbols-outlined text-[72px] text-light-on-primary absolute inset-0 m-auto w-fit h-fit pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </div>
+
+        <div class="px-gutter-lg pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Dar me gusta" class="like-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container transition-transform duration-heart-pop active:scale-125">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+              </button>
+              <button type="button" aria-label="Comentar" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble</span>
+              </button>
+              <button type="button" aria-label="Compartir" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+              </button>
+            </div>
+            <button type="button" aria-label="Guardar publicación" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="like-count font-label text-label-sm text-light-on-surface tabular-nums" data-count="12305">12,305 me gusta</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            <span class="font-bold">@frenchie_lluvia</span> Estilo impermeable amarillo para pisar todos los charcos del barrio.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ver los 142 comentarios</p>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Avatar de corgi_volador" class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple shrink-0">
+              <div class="p-0 rounded-full bg-light-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAq-Rn4jahxGnqTPSjw4Z_q18u1Pf0L7brD9O5ioiUG-GXOmyxYEafPviyo73Ss0dATdNR1lhr1NQGRWYtAmcgDByK5WNXpvbBjVeeK0xy6mv2sz6iPMfPwGjkEWtBdh_D2lAX2azrJ-cxQs52CdThUNCZ07QdbMFxd31gViChyMSuIuoWBJrYICLspKuVwM2pzUqnr2ylwBM1lePOKA0Qw-STKGL0-_atCKTZYoVbAh1P6w" alt="corgi_volador" class="w-8 h-8 rounded-full object-cover">
+              </div>
+            </div>
+            <div>
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">@corgi_volador</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Medellín · Hace 52 min</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Más opciones" class="text-light-on-surface-variant p-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <div class="relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden select-none post-media" data-post-id="3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAq-Rn4jahxGnqTPSjw4Z_q18u1Pf0L7brD9O5ioiUG-GXOmyxYEafPviyo73Ss0dATdNR1lhr1NQGRWYtAmcgDByK5WNXpvbBjVeeK0xy6mv2sz6iPMfPwGjkEWtBdh_D2lAX2azrJ-cxQs52CdThUNCZ07QdbMFxd31gViChyMSuIuoWBJrYICLspKuVwM2pzUqnr2ylwBM1lePOKA0Qw-STKGL0-_atCKTZYoVbAh1P6w" alt="Corgi saltando en el aire para atrapar un frisbee rojo" class="w-full h-full object-cover">
+          <span class="heart-overlay hidden material-symbols-outlined text-[72px] text-light-on-primary absolute inset-0 m-auto w-fit h-fit pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </div>
+
+        <div class="px-gutter-lg pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Dar me gusta" class="like-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container transition-transform duration-heart-pop active:scale-125">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+              </button>
+              <button type="button" aria-label="Comentar" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble</span>
+              </button>
+              <button type="button" aria-label="Compartir" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+              </button>
+            </div>
+            <button type="button" aria-label="Guardar publicación" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="like-count font-label text-label-sm text-light-on-surface tabular-nums" data-count="27890">27,890 me gusta</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            <span class="font-bold">@corgi_volador</span> Patitas cortas pero cero gravedad cuando vuela el frisbee.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ver los 389 comentarios</p>
+        </div>
+      </article>
+
+      <!-- Post 4 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Avatar de salchicha_zen" class="p-0 ring-2 ring-light-surface-container-lowest rounded-full bg-gradient-to-tr from-ig-amber via-ig-magenta to-ig-purple shrink-0">
+              <div class="p-0 rounded-full bg-light-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM5TZq4lh7zEhr76YgczlAw_DxP_mACclDKprtRtZhpfE_UPHnbiNePJ0OsXqXt__IV9ORMYWSrtltLDd-4Jp4pqH4JeIyWjI9FXqRus2kKb_tj_Xx4D03aLzZIspu4OpmD081MT3RbxCTqGGOxKjaDcHe9eLwHGYi2M4gk9tg61rib4S7s0bvRuXcGiF0tF8bk4xFB_uFTzlqu5ZVkB2hD7O49Jqn5EQ8XmJnQKJzC-_0gg" alt="salchicha_zen" class="w-8 h-8 rounded-full object-cover">
+              </div>
+            </div>
+            <div>
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">@salchicha_zen</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monterrey · Hace 2 h</p>
+            </div>
+          </div>
+          <button type="button" aria-label="Más opciones" class="text-light-on-surface-variant p-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+          </button>
+        </header>
+
+        <div class="relative w-full aspect-[3/4] bg-light-surface-container overflow-hidden select-none post-media" data-post-id="4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCM5TZq4lh7zEhr76YgczlAw_DxP_mACclDKprtRtZhpfE_UPHnbiNePJ0OsXqXt__IV9ORMYWSrtltLDd-4Jp4pqH4JeIyWjI9FXqRus2kKb_tj_Xx4D03aLzZIspu4OpmD081MT3RbxCTqGGOxKjaDcHe9eLwHGYi2M4gk9tg61rib4S7s0bvRuXcGiF0tF8bk4xFB_uFTzlqu5ZVkB2hD7O49Jqn5EQ8XmJnQKJzC-_0gg" alt="Perrito salchicha dormido envuelto como burrito en una cobija" class="w-full h-full object-cover">
+          <span class="heart-overlay hidden material-symbols-outlined text-[72px] text-light-on-primary absolute inset-0 m-auto w-fit h-fit pointer-events-none" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </div>
+
+        <div class="px-gutter-lg pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Dar me gusta" class="like-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container transition-transform duration-heart-pop active:scale-125">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+              </button>
+              <button type="button" aria-label="Comentar" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat_bubble</span>
+              </button>
+              <button type="button" aria-label="Compartir" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">send</span>
+              </button>
+            </div>
+            <button type="button" aria-label="Guardar publicación" class="save-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="like-count font-label text-label-sm text-light-on-surface tabular-nums" data-count="34120">34,120 me gusta</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            <span class="font-bold">@salchicha_zen</span> Envoltura oficial de burrito dominguero. No molestar hasta la cena.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ver los 510 comentarios</p>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Infinite Scroll Trigger / Load More -->
+    <footer class="p-gutter-xl flex flex-col items-center gap-gutter-md bg-light-surface">
+      <button id="load-more-dogs" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+        <span data-design-text-token="label-lg">Cargar más lomitos</span>
+      </button>
+      <a href="../gatos-feed/GatosFeed.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Volver a Gatos</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="33a8c7a0bfc729c5===../../images/dog_post_1.jpg|||d48a490b46eb3cff===../../images/dog_post_4.jpg">
+    (function () {
+      const shell = document.getElementById('app-shell');
+      const feed = document.getElementById('dogs-feed');
+      const loadMoreBtn = document.getElementById('load-more-dogs');
+
+      function bindPostInteractions(root) {
+        root.querySelectorAll('.like-btn').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const card = btn.closest('article');
+            const countEl = card.querySelector('.like-count');
+            let count = parseInt(countEl.dataset.count, 10);
+            const liked = btn.classList.toggle('text-light-primary');
+            btn.classList.toggle('text-light-on-surface', !liked);
+            icon.style.fontVariationSettings = liked ? "'FILL' 1" : "'FILL' 0";
+            count = liked ? count + 1 : count - 1;
+            countEl.dataset.count = count;
+            countEl.textContent = count.toLocaleString('es-ES') + ' me gusta';
+          });
+        });
+
+        root.querySelectorAll('.save-btn').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            const icon = btn.querySelector('.material-symbols-outlined');
+            const saved = btn.classList.toggle('text-light-secondary');
+            icon.style.fontVariationSettings = saved ? "'FILL' 1" : "'FILL' 0";
+          });
+        });
+
+        root.querySelectorAll('.post-media').forEach((media) => {
+          if (media.dataset.bound) return;
+          media.dataset.bound = '1';
+          media.addEventListener('dblclick', () => {
+            const overlay = media.querySelector('.heart-overlay');
+            overlay.classList.remove('hidden', 'heart-burst');
+            void overlay.offsetWidth;
+            overlay.classList.add('heart-burst');
+            const likeBtn = media.closest('article').querySelector('.like-btn');
+            if (!likeBtn.classList.contains('text-light-primary')) {
+              likeBtn.click();
+            }
+          });
+        });
+      }
+
+      bindPostInteractions(document);
+
+      const extraDogs = [
+        { handle: '@lomito_aventurero', city: 'Lima · Hace 3 h', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBl7XZ9_c-qrv5Wp0oIqNGGHc4WbJ2QB_U90_dqTsVeBoiMsWfgOLGdVVmNldSfwmtB7aHgFwG74tBPIC3F_J9tWBpdrJ1yTxBoTzwlbx_dmf8AAY1db1O9YX5Bw0pRUnGD9Lkh_1w_dz8MpJGKGEakW3576viSufzSiTBMa4XphF0NgaI9BdxVU4NRJQF1jO1aS4BvX3oKRVMCJc916jSQmbviwo037szsUdDnB4QSunEzWQ', likes: 11200, caption: 'Brisa en las orejas, felicidad garantizada.' },
+        { handle: '@burrito_canino', city: 'Quito · Hace 4 h', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCM5TZq4lh7zEhr76YgczlAw_DxP_mACclDKprtRtZhpfE_UPHnbiNePJ0OsXqXt__IV9ORMYWSrtltLDd-4Jp4pqH4JeIyWjI9FXqRus2kKb_tj_Xx4D03aLzZIspu4OpmD081MT3RbxCTqGGOxKjaDcHe9eLwHGYi2M4gk9tg61rib4S7s0bvRuXcGiF0tF8bk4xFB_uFTzlqu5ZVkB2hD7O49Jqn5EQ8XmJnQKJzC-_0gg', likes: 16490, caption: 'Cinco minutitos más de cobija antes del desayuno.' }
+      ];
+      let extraIdx = 0;
+
+      loadMoreBtn.addEventListener('click', () => {
+        const item = extraDogs[extraIdx % extraDogs.length];
+        extraIdx++;
+        const template = feed.querySelector('article').cloneNode(true);
+        template.querySelector('h2').textContent = item.handle;
+        template.querySelector('header p').textContent = item.city;
+        template.querySelectorAll('img').forEach((img) => { img.src = item.img; });
+        const countEl = template.querySelector('.like-count');
+        countEl.dataset.count = item.likes;
+        countEl.textContent = item.likes.toLocaleString('es-ES') + ' me gusta';
+        template.querySelector('.like-btn').classList.remove('text-light-primary');
+        template.querySelector('.like-btn .material-symbols-outlined').style.fontVariationSettings = "'FILL' 0";
+        template.querySelectorAll('[data-bound]').forEach((el) => { delete el.dataset.bound; });
+        const bodyP = template.querySelector('.text-pretty');
+        bodyP.innerHTML = '<span class="font-bold">' + item.handle + '</span> ' + item.caption;
+        feed.appendChild(template);
+        bindPostInteractions(template);
+      });
+
+      // Swipe Left Gesture -> Back to GatosFeed.html
+      let startX = 0;
+      let startY = 0;
+      function onStart(x, y) {
+        startX = x;
+        startY = y;
+      }
+      function onEnd(x, y) {
+        const dx = x - startX;
+        const dy = Math.abs(y - startY);
+        if (dx < -65 && dy < 60) {
+          shell.style.transform = 'translateX(-48px)';
+          shell.style.opacity = '0.6';
+          setTimeout(() => {
+            window.location.href = '../gatos-feed/GatosFeed.html';
+          }, 180);
+        }
+      }
+      shell.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      shell.addEventListener('touchend', (e) => onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
+      shell.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') onStart(e.clientX, e.clientY); });
+      shell.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') onEnd(e.clientX, e.clientY); });
+    })();
+  </script>
+
+
+</body></html>
